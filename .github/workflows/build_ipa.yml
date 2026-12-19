@@ -30,8 +30,11 @@ jobs:
       - name: Run Unit Tests
         run: flutter test
 
-      - name: Generate iOS Project Files
-        run: flutter create --platforms=ios .
+      - name: Generate Clean iOS Project Files
+        run: |
+          rm -rf ios
+          flutter create --platforms=ios .
+          cd ios && pod repo update && cd ..
 
       - name: Build Unsigned iOS Release
         run: flutter build ios --release --no-codesign
